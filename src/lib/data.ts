@@ -1,10 +1,10 @@
 /* ============================================================
-   B and Beyond — Single Source of Truth Content Model
+   B & Beyond — Single Source of Truth Content Model
    Matching reference design exactly
    ============================================================ */
 
 export const company = {
-  name: "B and Beyond",
+  name: "B & Beyond",
   tagline: "Building Beyond Expectations",
   eyebrow: "Web Solutions & Custom Software · Kozhikode",
   description:
@@ -13,7 +13,7 @@ export const company = {
   email: "beyondtechnologies@gmail.com",
   phones: ["+91 62386 77530"],
   whatsapp: "https://wa.me/916238677530",
-  url: "https://bandbeyond.com",
+  url: "https://bnbeyond.in",
 };
 
 export const navLinks = [
@@ -412,7 +412,7 @@ export const technologiesData = [
 
 export const testimonialData = {
   quote:
-    "“B and Beyond delivered a platform that felt years ahead of anything our competitors had. Fast, elegant, and rock solid.”",
+    "“B & Beyond delivered a platform that felt years ahead of anything our competitors had. Fast, elegant, and rock solid.”",
   author: "Rashid A.",
   role: "Founder, Venue Group · Dubai",
 };
@@ -458,7 +458,7 @@ export const faqsData: FAQItem[] = [
 export const mascots = {
   hero: {
     src: "/images/mascot-1.webp",
-    alt: "B and Beyond octopus mascot waving hello",
+    alt: "B & Beyond octopus mascot waving hello",
     width: 445,
     height: 371,
   },

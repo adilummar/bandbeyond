@@ -5,7 +5,7 @@ export default function WhyChooseUs() {
   return (
     <section className="lime">
       <div className="w">
-        <div className="eyebrow">Why B and Beyond</div>
+        <div className="eyebrow">Why B &amp; Beyond</div>
         <h2>Premium isn’t a finish. It’s the standard.</h2>
 
         <Image

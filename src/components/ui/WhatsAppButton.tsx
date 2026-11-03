@@ -3,7 +3,7 @@ import { company } from "@/lib/data";
 export default function WhatsAppButton() {
   return (
     <a
-      href={`${company.whatsapp}?text=${encodeURIComponent("Hi B and Beyond, I'd like to discuss a project.")}`}
+      href={`${company.whatsapp}?text=${encodeURIComponent("Hi B & Beyond, I'd like to discuss a project.")}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

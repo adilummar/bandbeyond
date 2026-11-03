@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
+import { company, socialLinks } from "@/lib/data";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -10,13 +11,69 @@ const geist = Geist({
   display: "swap",
 });
 
+const siteTitle =
+  "B & Beyond | Web Development & Custom Software Company in Kozhikode";
+const siteDescription =
+  "B & Beyond is a web solutions and custom software studio in Kozhikode, Kerala. We build fast websites, web apps, SaaS, CRM and ERP systems for startups and businesses in India and worldwide.";
+
 export const metadata: Metadata = {
-  title: "B and Beyond — Building Beyond Expectations",
-  description:
-    "B and Beyond is a premium web solutions & custom software studio in Kozhikode, Kerala.",
+  metadataBase: new URL(company.url),
+  title: { default: siteTitle, template: "%s | B & Beyond" },
+  description: siteDescription,
+  applicationName: "B & Beyond",
+  keywords: [
+    "web development company Kozhikode",
+    "custom software development Kerala",
+    "website design Calicut",
+    "SaaS development India",
+    "CRM development",
+    "ERP development",
+    "B & Beyond Technologies",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "B & Beyond",
+    title: siteTitle,
+    description: siteDescription,
+    locale: "en_IN",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "B & Beyond Technologies" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/og.png"],
+  },
+  robots: { index: true, follow: true },
   icons: {
     icon: "/favicon.ico",
   },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "B & Beyond Technologies",
+  alternateName: "B & Beyond",
+  url: company.url,
+  logo: `${company.url}/logo.svg`,
+  image: `${company.url}/og.png`,
+  description: siteDescription,
+  email: company.email,
+  telephone: company.phones[0],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Kallayi",
+    addressLocality: "Kozhikode",
+    addressRegion: "Kerala",
+    addressCountry: "IN",
+  },
+  areaServed: ["India", "United Arab Emirates", "United Kingdom", "United States"],
+  sameAs: socialLinks
+    .map((s) => s.href)
+    .filter((h) => h.includes("instagram.com/bnbeyond") || h.includes("linkedin.com/company/bnbeyond")),
 };
 
 export const viewport: Viewport = {
@@ -35,6 +92,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geist.variable} wave`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
           <defs>
             <symbol id="b" viewBox="0 0 40 60">
