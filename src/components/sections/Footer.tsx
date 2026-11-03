@@ -1,68 +1,45 @@
-"use client";
-
-import { company, nav, socials } from "@/lib/data";
-import { useSmoothScroll } from "@/components/providers/SmoothScroll";
+import Link from "next/link";
+import { company, navLinks, socialLinks } from "@/lib/data";
 
 export default function Footer() {
-  const { scrollTo } = useSmoothScroll();
-  const year = 2026;
-
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 pt-20">
-      <div className="container-x">
-        {/* Giant wordmark */}
-        <div className="relative">
-          <button
-            onClick={() => scrollTo(0)}
-            data-cursor
-            aria-label="Back to top"
-            className="group flex w-full items-center justify-between"
-          >
-            <span className="font-display text-[clamp(3rem,15vw,13rem)] font-semibold leading-none tracking-[-0.04em]">
-              B&amp;Beyond
-            </span>
-          </button>
-        </div>
-
-        <div className="mt-16 grid gap-10 border-t border-white/10 pt-12 sm:grid-cols-2 lg:grid-cols-4">
+    <footer>
+      <div className="w">
+        <div className="cols">
           <div>
-            <span className="eyebrow">Studio</span>
-            <p className="mt-4 max-w-xs text-pretty text-muted">
-              {company.tagline}. A web solutions &amp; custom software studio in{" "}
-              {company.location}.
+            <Link href="#top" className="logo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+<img src="/logo.svg" alt="B & Beyond Technologies" className="logo-img logo-full" />
+{/* eslint-disable-next-line @next/next/no-img-element */}
+<img src="/logo-mark.svg" alt="B & Beyond" className="logo-img logo-mark" />
+            </Link>
+            <p className="mut" style={{ marginTop: "14px", maxWidth: "34ch" }}>
+              {company.tagline}. A web solutions &amp; custom software studio in {company.location}.
             </p>
           </div>
 
           <div>
-            <span className="eyebrow">Navigate</span>
-            <ul className="mt-4 space-y-2">
-              {nav.map((n) => (
-                <li key={n.id}>
-                  <button
-                    data-cursor
-                    onClick={() => scrollTo(`#${n.id}`)}
-                    className="text-muted transition-colors hover:text-ink"
-                  >
-                    {n.label}
-                  </button>
+            <h4>Navigate</h4>
+            <ul>
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href}>{link.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <span className="eyebrow">Social</span>
-            <ul className="mt-4 space-y-2">
-              {socials.map((s) => (
-                <li key={s.label}>
+            <h4>Social</h4>
+            <ul>
+              {socialLinks.map((social) => (
+                <li key={social.label}>
                   <a
-                    href={s.href}
+                    href={social.href}
                     target="_blank"
-                    rel="noreferrer"
-                    data-cursor
-                    className="text-muted transition-colors hover:text-ink"
+                    rel="noopener noreferrer"
                   >
-                    {s.label} ↗
+                    {social.label}
                   </a>
                 </li>
               ))}
@@ -70,44 +47,23 @@ export default function Footer() {
           </div>
 
           <div>
-            <span className="eyebrow">Get in touch</span>
-            <ul className="mt-4 space-y-2 text-muted">
+            <h4>Get in touch</h4>
+            <ul>
               <li>
-                <a
-                  href={`mailto:${company.email}`}
-                  data-cursor
-                  className="transition-colors hover:text-ink"
-                >
-                  {company.email}
-                </a>
+                <a href={`mailto:${company.email}`}>{company.email}</a>
               </li>
-              {company.phones.map((p, i) => (
-                <li key={p}>
-                  <a
-                    href={`tel:${company.phonesRaw[i]}`}
-                    data-cursor
-                    className="transition-colors hover:text-ink"
-                  >
-                    {p}
-                  </a>
+              {company.phones.map((phone) => (
+                <li key={phone}>
+                  <a href={`tel:${phone.replace(/\s+/g, "")}`}>{phone}</a>
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 py-8 text-sm text-faint sm:flex-row sm:items-center">
-          <span>
-            © {year} {company.name}. All rights reserved.
-          </span>
-          <button
-            data-cursor
-            onClick={() => scrollTo(0)}
-            className="flex items-center gap-2 transition-colors hover:text-ink"
-          >
-            Back to top ↑
-          </button>
-        </div>
+        <p className="mut" style={{ marginTop: "40px", fontSize: "13px" }}>
+          © 2026 {company.name}. All rights reserved.
+        </p>
       </div>
     </footer>
   );

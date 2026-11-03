@@ -1,26 +1,27 @@
 /* ============================================================
-   B and Beyond — Content Model
-   Single source of truth for all site copy & data.
+   B and Beyond — Single Source of Truth Content Model
+   Matching reference design exactly
    ============================================================ */
 
 export const company = {
   name: "B and Beyond",
   tagline: "Building Beyond Expectations",
-  industry: "Web Solutions & Custom Software Development",
-  location: "Kozhikode, Kerala, India",
+  eyebrow: "Web Solutions & Custom Software · Kozhikode",
+  description:
+    "We’re a premium web solutions & custom software studio, engineering fast, scalable digital products for startups, businesses and institutions worldwide.",
+  location: "Kallayi, Kozhikode, Kerala, India",
   email: "bandbeyondofficial@gmail.com",
   phones: ["+91 9746117985", "+91 8086645733"],
-  phonesRaw: ["+919746117985", "+918086645733"],
   url: "https://bandbeyond.com",
 };
 
-export const nav = [
-  { id: "cases", label: "Work", index: "01" },
-  { id: "about", label: "Studio", index: "02" },
-  { id: "services", label: "Services", index: "03" },
-  { id: "products", label: "Products", index: "04" },
-  { id: "process", label: "Process", index: "05" },
-  { id: "contact", label: "Contact", index: "06" },
+export const navLinks = [
+  { href: "#work", label: "Work" },
+  { href: "#studio", label: "Studio" },
+  { href: "#services", label: "Services" },
+  { href: "#products", label: "Products" },
+  { href: "#process", label: "Process" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export const countries = [
@@ -32,22 +33,30 @@ export const countries = [
   "United States",
 ];
 
-export const trustStats = [
-  { value: 6, suffix: "", label: "Countries served" },
-  { value: 40, suffix: "+", label: "Products shipped" },
-  { value: 18, suffix: "+", label: "Industries" },
-  { value: 99, suffix: "%", label: "Client retention" },
+export const heroStats = [
+  { value: "6", label: "Countries served" },
+  { value: "95+", label: "Lighthouse target" },
+  { value: "8", label: "Step process" },
+  { value: "24h", label: "Enquiry reply time" },
 ];
 
-export const about = {
+export const studioData = {
   eyebrow: "The Studio",
-  story:
-    "We are a Kozhikode-based web solutions and custom software studio building premium digital products for startups, businesses, educational institutions, and enterprises across six countries.",
-  mission:
-    "To give every business — from a first-time founder to an established enterprise — access to world-class digital products, engineered with the same craft, performance, and care usually reserved for the few.",
-  vision:
-    "To become the studio the region trusts when the work has to be exceptional: fast, scalable, secure, and beautiful, built to last far beyond launch day.",
-  principles: [
+  heading: "Software that helps businesses",
+  headingHighlight: "work smarter.",
+  lead: "We’re a Kozhikode-based studio building premium digital products for startups, businesses, institutions and enterprises across six countries.",
+  mission: {
+    index: "01 — Mission",
+    title: "Make world-class software accessible to every business.",
+    desc: "From a first-time founder to an established enterprise, we engineer products with craft, performance and care.",
+  },
+  vision: {
+    index: "02 — Vision",
+    title: "The studio the region trusts when the work has to be exceptional.",
+    desc: "Fast, scalable, secure and beautiful, built to last far beyond launch day.",
+  },
+  valuesLabel: "What we stand for",
+  values: [
     "Premium UI",
     "Performance",
     "Scalability",
@@ -59,228 +68,336 @@ export const about = {
   ],
 };
 
-export type Service = {
+export interface ServiceItem {
   index: string;
   title: string;
   desc: string;
   tags: string[];
-};
+}
 
-export const services: Service[] = [
+export const servicesData: ServiceItem[] = [
   {
     index: "01",
-    title: "Websites",
-    desc: "Landing pages, business, corporate, portfolio and static or dynamic sites — engineered to convert and built to scale.",
-    tags: ["Landing Pages", "Business", "Corporate", "Portfolio", "Static", "Dynamic"],
+    title: "Custom Software",
+    desc: "Purpose-built software that solves real business problems — from internal tools to complex business platforms.",
+    tags: [
+      "Business Systems",
+      "CRM",
+      "Workflow Automation",
+      "Enterprise Software",
+      "Integrations",
+    ],
   },
   {
     index: "02",
-    title: "E-commerce",
-    desc: "Fast, secure storefronts with seamless checkout, payments and inventory — designed to sell around the clock.",
-    tags: ["Storefronts", "Payments", "Checkout", "Catalog"],
+    title: "AI Integration & Automation",
+    desc: "Bring AI into everyday business workflows to reduce repetitive work, improve decisions, and help people get more done.",
+    tags: [
+      "AI Assistants",
+      "Smart Automation",
+      "AI Workflows",
+      "Business Intelligence",
+    ],
   },
   {
     index: "03",
-    title: "Web Applications",
-    desc: "Custom web apps, SaaS platforms, CRM and ERP systems tailored precisely to how your business actually runs.",
-    tags: ["SaaS", "CRM", "ERP", "Dashboards"],
+    title: "AI-Native Systems",
+    desc: "Build business systems designed to work with AI from the ground up — making company data, workflows, and operations easier for AI to understand and act on.",
+    tags: [
+      "AI-Ready Architecture",
+      "Intelligent Workflows",
+      "Context-Aware Systems",
+      "AI Integrations",
+    ],
   },
   {
     index: "04",
-    title: "Custom Software",
-    desc: "Bespoke software built from the ground up — from internal tools to full platforms, owned entirely by you.",
-    tags: ["Bespoke", "Automation", "Platforms", "Integrations"],
+    title: "Websites & Web Applications",
+    desc: "Fast, modern digital experiences that communicate your value, connect with customers, and support business growth.",
+    tags: [
+      "Business Websites",
+      "Web Apps",
+      "SaaS Platforms",
+      "Portals & Dashboards",
+    ],
   },
   {
     index: "05",
-    title: "UI/UX Design",
-    desc: "Research-led interface and experience design that makes complex products feel effortless and premium.",
-    tags: ["Research", "Wireframes", "Prototyping", "Design Systems"],
+    title: "Digital Products & Platforms",
+    desc: "Transform industry-specific needs into complete software products that help businesses manage their operations in one place.",
+    tags: [
+      "Industry-Specific ERP",
+      "CRM",
+      "Management Software",
+      "SaaS Products",
+      "Product Development",
+    ],
   },
   {
     index: "06",
-    title: "Growth & Care",
-    desc: "Redesigns, API integration, SEO, performance optimization and long-term maintenance that keep you ahead.",
-    tags: ["Redesign", "API", "SEO", "Optimization", "Maintenance"],
+    title: "UI/UX & Product Design",
+    desc: "Make complex systems feel simple, intuitive, and human — designing digital experiences around how people actually think and work.",
+    tags: [
+      "Product Strategy",
+      "UI/UX Design",
+      "Prototyping",
+      "Design Systems",
+    ],
+  },
+  {
+    index: "07",
+    title: "E-commerce Solutions",
+    desc: "Create seamless online shopping experiences with connected storefronts, payments, inventory, and order management.",
+    tags: [
+      "Online Stores",
+      "Payments",
+      "Inventory",
+      "Integrations",
+    ],
+  },
+  {
+    index: "08",
+    title: "System Evolution & Support",
+    desc: "Keep digital products secure, scalable, and useful through continuous improvement, integrations, and AI adoption.",
+    tags: [
+      "Modernization",
+      "Performance",
+      "Maintenance",
+      "AI Upgrades",
+    ],
   },
 ];
 
-export type Product = {
+export interface ProductItem {
   index: string;
-  name: string;
   category: string;
-  blurb: string;
-  features: string[];
-  accent: string; // gradient css
-};
+  name: string;
+  desc: string;
+  tags: string[];
+}
 
-export const products: Product[] = [
+export const productsData: ProductItem[] = [
   {
     index: "01",
-    name: "Auditorium Management",
     category: "Venue Operations",
-    blurb:
-      "Run bookings, availability, payments and customers from one calm, powerful dashboard.",
-    features: [
+    name: "Auditorium Management",
+    desc: "Run bookings, availability, payments and customers from one calm, powerful dashboard.",
+    tags: [
       "Booking Management",
       "Hall Availability",
       "Payment Tracking",
       "Customer Management",
       "Reports",
     ],
-    accent: "linear-gradient(135deg,#3b6ef6,#7b5cff)",
   },
   {
     index: "02",
-    name: "Architectural Firm Suite",
     category: "Practice Management",
-    blurb:
-      "From first sketch to final invoice — track every project, site and client in one place.",
-    features: [
+    name: "Architectural Firm Suite",
+    desc: "From first sketch to final invoice — track every project, site and client in one place.",
+    tags: [
       "Project Tracking",
       "Client Management",
       "Site Progress",
-      "Staff Management",
+      "Staff",
       "Documents",
       "Billing",
     ],
-    accent: "linear-gradient(135deg,#7b5cff,#24d3ee)",
   },
   {
     index: "03",
-    name: "Hifzul Quran College",
     category: "Education",
-    blurb:
-      "A complete management system for Hifz colleges, with a dedicated portal for parents.",
-    features: [
-      "Student Management",
+    name: "Hifzul Quran College",
+    desc: "A complete management system for Hifz colleges, with a dedicated portal for parents.",
+    tags: [
+      "Students",
       "Attendance",
       "Fees",
       "Exams",
       "Parent Portal",
       "Reports",
     ],
-    accent: "linear-gradient(135deg,#24d3ee,#3b6ef6)",
   },
   {
     index: "04",
-    name: "Madrasa Management",
     category: "Education",
-    blurb:
-      "Everything a madrasa needs — teachers, parents and students connected through one app.",
-    features: [
-      "Student Management",
+    name: "Madrasa Management",
+    desc: "Everything a madrasa needs — teachers, parents and students connected through one app.",
+    tags: [
       "Teacher Portal",
       "Attendance",
       "Fees",
       "Exams",
-      "Result Publishing",
+      "Results",
       "Parent App",
       "Homework",
-      "Notifications",
     ],
-    accent: "linear-gradient(135deg,#8b5cf6,#3b6ef6)",
   },
 ];
 
-export type ProcessStep = {
+export interface ProcessItem {
   index: string;
   title: string;
   desc: string;
-};
+}
 
-export const process: ProcessStep[] = [
-  { index: "01", title: "Discovery", desc: "We listen first — goals, users, constraints and the outcome that matters." },
-  { index: "02", title: "Research", desc: "Market, competitors and technical landscape, distilled into a clear direction." },
-  { index: "03", title: "Planning", desc: "Architecture, scope and a realistic roadmap with milestones you can see." },
-  { index: "04", title: "Design", desc: "Premium UI and UX — wireframes to polished, responsive design systems." },
-  { index: "05", title: "Development", desc: "Clean, scalable, secure code built with modern, battle-tested tooling." },
-  { index: "06", title: "Testing", desc: "Rigorous QA across devices, performance, accessibility and security." },
-  { index: "07", title: "Deployment", desc: "Smooth, monitored launch on reliable cloud infrastructure." },
-  { index: "08", title: "Support", desc: "Long-term maintenance, optimization and growth — we stay in it with you." },
+export const processData: ProcessItem[] = [
+  {
+    index: "01",
+    title: "Discovery",
+    desc: "We listen first — goals, users, constraints and the outcome that matters.",
+  },
+  {
+    index: "02",
+    title: "Research",
+    desc: "Market, competitors and technical landscape, distilled into a clear direction.",
+  },
+  {
+    index: "03",
+    title: "Planning",
+    desc: "Architecture, scope and a realistic roadmap with milestones you can see.",
+  },
+  {
+    index: "04",
+    title: "Design",
+    desc: "Premium UI and UX — wireframes to polished, responsive design systems.",
+  },
+  {
+    index: "05",
+    title: "Development",
+    desc: "Clean, scalable, secure code built with modern, battle-tested tooling.",
+  },
+  {
+    index: "06",
+    title: "Testing",
+    desc: "Rigorous QA across devices, performance, accessibility and security.",
+  },
+  {
+    index: "07",
+    title: "Deployment",
+    desc: "Smooth, monitored launch on reliable cloud infrastructure.",
+  },
+  {
+    index: "08",
+    title: "Support",
+    desc: "Long-term maintenance, optimization and growth — we stay in it with you.",
+  },
 ];
 
-export type WhyItem = { title: string; desc: string };
-
-export const whyChooseUs: WhyItem[] = [
-  { title: "Craft over templates", desc: "Every product is designed and built from scratch for your brand — never a recycled theme." },
-  { title: "Performance obsessed", desc: "We target 95+ Lighthouse, fast loads and buttery interactions as a baseline, not a bonus." },
-  { title: "Built to scale", desc: "Architecture that holds up from your first user to your ten-thousandth without a rewrite." },
-  { title: "Secure by default", desc: "Security, data protection and best practices baked in from the first commit." },
-  { title: "Global delivery", desc: "Trusted by clients across India, the Gulf, the UK and the US — remote, on time." },
-  { title: "Here for the long run", desc: "We don't disappear at launch. Maintenance and support keep you moving forward." },
-];
-
-export const experienceStats = [
-  { value: 40, suffix: "+", label: "Projects delivered" },
-  { value: 95, suffix: "+", label: "Lighthouse target" },
-  { value: 6, suffix: "", label: "Countries" },
-  { value: 24, suffix: "/7", label: "Support" },
-];
-
-export type CaseStudy = {
+export interface WhyItem {
+  index: string;
   title: string;
-  category: string;
-  filter: string;
-  result: string;
-  tags: string[];
-  accent: string;
-};
+  desc: string;
+}
 
-export const caseFilters = ["All", "Web", "Software", "E-commerce", "Education"];
-
-export const caseStudies: CaseStudy[] = [
+export const whyChooseData: WhyItem[] = [
   {
-    title: "Auditorium Booking Platform",
-    category: "Custom Software",
-    filter: "Software",
-    result: "Bookings automated end-to-end",
-    tags: ["Next.js", "PostgreSQL", "Payments"],
-    accent: "linear-gradient(135deg,#3b6ef6,#7b5cff)",
+    index: "01",
+    title: "Craft over templates",
+    desc: "Every product is designed and built from scratch for your brand — never a recycled theme.",
   },
   {
-    title: "Architecture Practice Suite",
-    category: "Web Application",
-    filter: "Software",
-    result: "Projects & billing in one place",
-    tags: ["React", "Node.js", "Cloud"],
-    accent: "linear-gradient(135deg,#7b5cff,#24d3ee)",
+    index: "02",
+    title: "Performance obsessed",
+    desc: "We target 95+ Lighthouse, fast loads and buttery interactions as a baseline, not a bonus.",
   },
   {
-    title: "Madrasa Management System",
-    category: "Education Platform",
-    filter: "Education",
-    result: "Parents connected via mobile app",
-    tags: ["Next.js", "Supabase", "Mobile"],
-    accent: "linear-gradient(135deg,#24d3ee,#3b6ef6)",
+    index: "03",
+    title: "Built to scale",
+    desc: "Architecture that holds up from your first user to your ten-thousandth without a rewrite.",
   },
   {
-    title: "Premium Corporate Website",
-    category: "Business Website",
-    filter: "Web",
-    result: "3× faster, SEO-ready launch",
-    tags: ["Next.js", "Tailwind", "SEO"],
-    accent: "linear-gradient(135deg,#3b6ef6,#24d3ee)",
+    index: "04",
+    title: "Secure by default",
+    desc: "Security, data protection and best practices baked in from the first commit.",
   },
   {
-    title: "Fashion E-commerce Store",
-    category: "E-commerce",
-    filter: "E-commerce",
-    result: "Conversion-first storefront",
-    tags: ["Commerce", "Stripe", "CMS"],
-    accent: "linear-gradient(135deg,#8b5cf6,#3b6ef6)",
+    index: "05",
+    title: "Global delivery",
+    desc: "Trusted by clients across India, the Gulf, the UK and the US — remote, on time.",
   },
   {
-    title: "Hifz College Portal",
-    category: "Education Platform",
-    filter: "Education",
-    result: "Attendance & results digitized",
-    tags: ["React", "MongoDB", "Portal"],
-    accent: "linear-gradient(135deg,#24d3ee,#7b5cff)",
+    index: "06",
+    title: "Here for the long run",
+    desc: "We don’t disappear at launch. Maintenance and support keep you moving forward.",
   },
 ];
 
-export const technologies = [
+export interface CaseStudyItem {
+  category: string;
+  title: string;
+  result: string;
+  bg?: string;
+  badgeBg?: string;
+  badgeColor?: string;
+  textColor?: string;
+  minHeight: number;
+}
+
+export const caseStudiesData: CaseStudyItem[] = [
+  {
+    category: "Custom Software",
+    title: "Auditorium Booking Platform",
+    result: "Bookings automated end-to-end",
+    bg: "#17402a",
+    badgeBg: "var(--mint)",
+    badgeColor: "var(--forest)",
+    textColor: "var(--mint)",
+    minHeight: 340,
+  },
+  {
+    category: "Web Application",
+    title: "Architecture Practice Suite",
+    result: "Projects & billing in one place",
+    bg: "var(--mint)",
+    badgeBg: "var(--forest)",
+    badgeColor: "var(--mint)",
+    textColor: "var(--forest)",
+    minHeight: 250,
+  },
+  {
+    category: "Education Platform",
+    title: "Madrasa Management System",
+    result: "Parents connected via mobile app",
+    bg: "var(--lime)",
+    badgeBg: "var(--forest)",
+    badgeColor: "var(--mint)",
+    textColor: "var(--forest)",
+    minHeight: 380,
+  },
+  {
+    category: "Business Website",
+    title: "Premium Corporate Website",
+    result: "3× faster, SEO-ready launch",
+    bg: "var(--sage)",
+    badgeBg: "var(--forest)",
+    badgeColor: "var(--mint)",
+    textColor: "var(--forest)",
+    minHeight: 400,
+  },
+  {
+    category: "E-commerce",
+    title: "Fashion E-commerce Store",
+    result: "Conversion-first storefront",
+    bg: "#17402a",
+    badgeBg: "var(--lime)",
+    badgeColor: "var(--forest)",
+    textColor: "var(--mint)",
+    minHeight: 270,
+  },
+  {
+    category: "Education Platform",
+    title: "Hifz College Portal",
+    result: "Attendance & results digitized",
+    bg: "var(--mint)",
+    badgeBg: "var(--forest)",
+    badgeColor: "var(--mint)",
+    textColor: "var(--forest)",
+    minHeight: 300,
+  },
+];
+
+export const technologiesData = [
   "React",
   "Next.js",
   "Node.js",
@@ -290,79 +407,95 @@ export const technologies = [
   "Tailwind CSS",
   "Docker",
   "AWS",
-  "Cloud",
 ];
 
-export type Testimonial = {
-  quote: string;
-  name: string;
-  role: string;
-  location: string;
+export const testimonialData = {
+  quote:
+    "“B and Beyond delivered a platform that felt years ahead of anything our competitors had. Fast, elegant, and rock solid.”",
+  author: "Rashid A.",
+  role: "Founder, Venue Group · Dubai",
 };
 
-export const testimonials: Testimonial[] = [
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+export const faqsData: FAQItem[] = [
   {
-    quote:
-      "B and Beyond delivered a platform that felt years ahead of anything our competitors had. Fast, elegant, and rock solid.",
-    name: "Rashid A.",
-    role: "Founder, Venue Group",
-    location: "Dubai",
+    question: "What kind of projects do you take on?",
+    answer:
+      "Everything from landing pages and business websites to e-commerce, SaaS platforms, CRM/ERP systems and fully bespoke custom software for startups, enterprises and educational institutions.",
   },
   {
-    quote:
-      "They understood our practice better than we expected and shipped software that our whole team actually enjoys using.",
-    name: "Meera Nair",
-    role: "Principal Architect",
-    location: "Kozhikode",
+    question: "Do you work with clients outside India?",
+    answer:
+      "Yes. We serve clients across India, Dubai, Qatar, Saudi Arabia, the United Kingdom and the United States, with smooth remote collaboration across time zones.",
   },
   {
-    quote:
-      "The website they built loads instantly and ranks. Enquiries genuinely doubled within the first quarter.",
-    name: "James Whitlock",
-    role: "Director",
-    location: "United Kingdom",
+    question: "How long does a typical project take?",
+    answer:
+      "A focused website can launch in 2–4 weeks, while custom software and platforms run longer. After discovery we give you a clear roadmap with honest milestones.",
   },
   {
-    quote:
-      "From design to deployment it was seamless. The parent app changed how our institution communicates.",
-    name: "Abdul Kareem",
-    role: "Administrator, Islamic College",
-    location: "Qatar",
+    question: "Will my website be fast and SEO-ready?",
+    answer:
+      "Always. We target 95+ Lighthouse scores, optimized images, semantic SEO-ready markup and schema so you’re fast, accessible and discoverable from day one.",
+  },
+  {
+    question: "Do you provide support after launch?",
+    answer:
+      "We do. Long-term maintenance, performance optimization and ongoing support are core to how we work.",
+  },
+  {
+    question: "Can you redesign or rescue an existing project?",
+    answer:
+      "Absolutely. We take on redesigns, performance rescues and migrations, modernizing what you have without losing what already works.",
   },
 ];
 
-export type FAQ = { q: string; a: string };
+export const mascots = {
+  hero: {
+    src: "/images/mascot-1.webp",
+    alt: "B and Beyond octopus mascot waving hello",
+    width: 445,
+    height: 371,
+  },
+  services: {
+    src: "/images/mascot-2.webp",
+    alt: "Octopus mascot working on a laptop with a B logo",
+    width: 428,
+    height: 352,
+  },
+  faq: {
+    src: "/images/mascot-3.webp",
+    alt: "Octopus mascot thinking",
+    width: 411,
+    height: 365,
+  },
+  contact: {
+    src: "/images/mascot-4.webp",
+    alt: "Octopus mascot celebrating",
+    width: 441,
+    height: 370,
+  },
+  studio: {
+    src: "/images/mascot-5.webp",
+    alt: "Calm octopus mascot",
+    width: 882,
+    height: 773,
+  },
+  why: {
+    src: "/images/mascot-6.webp",
+    alt: "Octopus mascot giving a thumbs up",
+    width: 410,
+    height: 382,
+  },
+};
 
-export const faqs: FAQ[] = [
-  {
-    q: "What kind of projects do you take on?",
-    a: "Everything from landing pages and business websites to e-commerce, SaaS platforms, CRM/ERP systems and fully bespoke custom software for startups, enterprises and educational institutions.",
-  },
-  {
-    q: "Do you work with clients outside India?",
-    a: "Yes. We serve clients across India, Dubai, Qatar, Saudi Arabia, the United Kingdom and the United States, and we're set up for smooth remote collaboration across time zones.",
-  },
-  {
-    q: "How long does a typical project take?",
-    a: "A focused website can launch in 2–4 weeks, while custom software and platforms run longer. After discovery we give you a clear roadmap with honest milestones.",
-  },
-  {
-    q: "Will my website be fast and SEO-ready?",
-    a: "Always. We target 95+ Lighthouse scores, optimized images, semantic SEO-ready markup and schema so you're fast, accessible and discoverable from day one.",
-  },
-  {
-    q: "Do you provide support after launch?",
-    a: "We do. Long-term maintenance, performance optimization and ongoing support are core to how we work — we stay with you well beyond launch.",
-  },
-  {
-    q: "Can you redesign or rescue an existing project?",
-    a: "Absolutely. We take on redesigns, performance rescues and migrations, modernizing what you have without losing what already works.",
-  },
-];
-
-export const socials = [
-  { label: "Instagram", href: "https://instagram.com" },
-  { label: "LinkedIn", href: "https://linkedin.com" },
-  { label: "Behance", href: "https://behance.net" },
-  { label: "X", href: "https://x.com" },
+export const socialLinks = [
+  { label: "Instagram ↗", href: "https://instagram.com" },
+  { label: "LinkedIn ↗", href: "https://linkedin.com" },
+  { label: "Behance ↗", href: "https://behance.net" },
+  { label: "X ↗", href: "https://x.com" },
 ];
