@@ -8,6 +8,7 @@ import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import CaseStudies from "@/components/sections/CaseStudies";
 import TechAndTestimonials from "@/components/sections/TechAndTestimonials";
 import FAQ from "@/components/sections/FAQ";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import Contact from "@/components/sections/Contact";
 
 export default function Home() {
@@ -24,6 +25,7 @@ export default function Home() {
       <TechAndTestimonials />
       <FAQ />
       <Contact />
+      <WhatsAppButton />
     </main>
   );
 }

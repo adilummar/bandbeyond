@@ -10,8 +10,9 @@ export const company = {
   description:
     "We’re a premium web solutions & custom software studio, engineering fast, scalable digital products for startups, businesses and institutions worldwide.",
   location: "Kallayi, Kozhikode, Kerala, India",
-  email: "bandbeyondofficial@gmail.com",
-  phones: ["+91 9746117985", "+91 8086645733"],
+  email: "beyondtechnologies@gmail.com",
+  phones: ["+91 62386 77530"],
+  whatsapp: "https://wa.me/916238677530",
   url: "https://bandbeyond.com",
 };
 
@@ -494,8 +495,8 @@ export const mascots = {
 };
 
 export const socialLinks = [
-  { label: "Instagram ↗", href: "https://instagram.com" },
-  { label: "LinkedIn ↗", href: "https://linkedin.com" },
+  { label: "Instagram ↗", href: "https://www.instagram.com/bnbeyond.in/" },
+  { label: "LinkedIn ↗", href: "https://www.linkedin.com/company/bnbeyond/" },
   { label: "Behance ↗", href: "https://behance.net" },
   { label: "X ↗", href: "https://x.com" },
 ];

@@ -57,6 +57,11 @@ export default function Footer() {
                   <a href={`tel:${phone.replace(/\s+/g, "")}`}>{phone}</a>
                 </li>
               ))}
+              <li>
+                <a href={company.whatsapp} target="_blank" rel="noopener noreferrer">
+                  WhatsApp us
+                </a>
+              </li>
             </ul>
           </div>
         </div>
