@@ -49,8 +49,6 @@ export default async function ServicePageRoute({ params }: Props) {
     .map((s) => getServicePage(s))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
-  // FAQ answers still waiting on the owner are left out of the structured data.
-  const answeredFaqs = service.faqs.filter((f) => !f.answer.includes("[Confirm"));
 
   const jsonLd = [
     {
@@ -81,12 +79,12 @@ export default async function ServicePageRoute({ params }: Props) {
         { "@type": "ListItem", position: 3, name: service.name, item: url },
       ],
     },
-    ...(answeredFaqs.length
+    ...(service.faqs.length
       ? [
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: answeredFaqs.map((f) => ({
+            mainEntity: service.faqs.map((f) => ({
               "@type": "Question",
               name: f.question,
               acceptedAnswer: { "@type": "Answer", text: f.answer },

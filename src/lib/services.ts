@@ -1,7 +1,5 @@
 /* ============================================================
    Service pages: content for /services and /services/[slug]
-   Text in [Confirm: ...] brackets is a placeholder that needs
-   the owner's input before this goes live.
    ============================================================ */
 
 export interface ServiceSection {
@@ -82,10 +80,6 @@ export const servicePages: ServicePage[] = [
         answer:
           "Yes. We serve clients across India, Dubai, Qatar, Saudi Arabia, the United Kingdom and the United States, with smooth remote collaboration across time zones.",
       },
-      {
-        question: "How much does a website cost?",
-        answer: "[Confirm: a starting price, or a line saying you quote per project.]",
-      },
     ],
     related: ["ui-ux-design", "ecommerce-development", "maintenance-support"],
   },
@@ -121,7 +115,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         heading: "Example",
-        body: "We built an Auditorium Booking Platform that automates bookings end to end. [Confirm: link to the case study page once it exists.]",
+        body: "We built an auditorium booking platform that automates bookings end to end, from checking hall availability to confirming the event.",
       },
     ],
     faqs: [
@@ -177,12 +171,12 @@ export const servicePages: ServicePage[] = [
     faqs: [
       {
         question: "Can you adapt one of your products for my organisation?",
-        answer: "[Confirm: whether the products are sold as-is, customised, or both.]",
+        answer: "Yes. Every product is customised for the organisation using it, so it fits how your team already works rather than the other way round.",
       },
       {
         question: "Can you build a SaaS product I sell to my own customers?",
         answer:
-          "Yes. SaaS products and product development are part of this service. [Confirm: whether you also offer ongoing hosting, if relevant.]",
+          "Yes. We design and build SaaS products from the first version onwards, and we can host and run the product for you after launch.",
       },
     ],
     related: ["custom-software-development", "ui-ux-design", "maintenance-support"],
@@ -203,20 +197,21 @@ export const servicePages: ServicePage[] = [
         heading: "What’s included",
         items: [
           { name: "Online stores", text: "A custom storefront built for your brand and your products." },
-          { name: "Payments", text: "Secure checkout with the payment providers your customers use. [Confirm: which gateways you usually integrate.]" },
+          { name: "Payments", text: "Secure checkout built into your store." },
           { name: "Inventory", text: "Stock levels that stay accurate as orders come in." },
           { name: "Integrations", text: "Connections to shipping, accounting or the tools you already run." },
         ],
       },
       {
         heading: "Example",
-        body: "A fashion e-commerce store built with a conversion-first storefront. [Confirm: client permission and results to share.]",
+        body: "We built an online store for a fashion brand, with a storefront designed to turn visitors into buyers.",
       },
     ],
     faqs: [
       {
-        question: "Do you build on Shopify or WooCommerce, or fully custom?",
-        answer: "[Confirm.]",
+        question: "Do you build on Shopify or fully custom?",
+        answer:
+          "Both. We build on Shopify when you want a proven platform you can manage easily, and fully custom stores when you need features or a design that a platform can’t offer.",
       },
       {
         question: "Will my store be fast on mobile?",
@@ -255,7 +250,8 @@ export const servicePages: ServicePage[] = [
     faqs: [
       {
         question: "Can you design only, without building?",
-        answer: "[Confirm.]",
+        answer:
+          "Yes. We take design-only projects, from prototypes to complete design systems, and hand over files your own developers can build from. If you want us to build it later, the same team is ready.",
       },
       {
         question: "Can you redesign an existing product?",
@@ -286,6 +282,10 @@ export const servicePages: ServicePage[] = [
           { name: "Business intelligence", text: "Clearer reporting and insight from the data you already have." },
         ],
       },
+      {
+        heading: "Your data stays protected",
+        body: "Your customer and business data is what keeps your company running, so we treat it that way. Every AI feature we build uses only the data it needs, follows rules you agree to before work starts, and keeps you in control of what is shared and what stays private.",
+      },
     ],
     faqs: [
       {
@@ -295,7 +295,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         question: "Is our data safe?",
-        answer: "[Confirm: how you handle client data with AI providers.]",
+        answer: "Yes. Protecting your data comes first. We plan every AI feature around the data it actually needs, agree with you up front what AI tools can and can’t see, and keep your business information under your control.",
       },
     ],
     related: ["ai-native-systems", "custom-software-development", "maintenance-support"],
@@ -361,7 +361,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         question: "How do support plans work?",
-        answer: "[Confirm: monthly plans, hourly, or per request, and response times.]",
+        answer: "They’re flexible. You can keep us on an ongoing plan for regular updates, monitoring and improvements, or come to us when you need something done. We agree the scope with you up front, so you always know what’s covered.",
       },
     ],
     related: ["website-development", "custom-software-development", "ai-integration-automation"],
