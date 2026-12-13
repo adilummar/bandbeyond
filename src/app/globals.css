@@ -1093,3 +1093,90 @@ section > .w,
 .wa-float:hover {
   transform: scale(1.08);
 }
+
+/* ============================================================
+   Service pages (/services and /services/[slug])
+   ============================================================ */
+.svc-page .crumbs {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-bottom: 28px;
+}
+
+.svc-page .crumbs a:hover {
+  color: var(--lime);
+}
+
+.svc-h1 {
+  font-size: clamp(36px, 5.6vw, 72px);
+  max-width: 18ch;
+}
+
+.svc-h2 {
+  max-width: 22ch;
+}
+
+.svc-intro,
+.svc-body {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 62ch;
+  margin-top: 24px;
+}
+
+.svc-cta {
+  margin-top: 36px;
+}
+
+.svc-grid .card h3 {
+  font-size: 20px;
+}
+
+.svc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: 0.2s;
+}
+
+.svc-card:hover {
+  border-color: var(--lime);
+}
+
+.svc-card-title {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  max-width: none;
+}
+
+.svc-more {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lime);
+}
+
+.light .svc-btn-dark {
+  color: var(--forest);
+  border-color: var(--forest);
+}
+
+.svc-faq {
+  margin-top: 32px;
+}
+
+.svc-all {
+  margin-top: 36px;
+}
+
+#svc h3 a:hover {
+  color: var(--lime);
+}
+
+@media (max-width: 860px) {
+  .svc-grid {
+    grid-template-columns: 1fr;
+  }
+}
