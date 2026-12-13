@@ -17,12 +17,12 @@ export const company = {
 };
 
 export const navLinks = [
-  { href: "#work", label: "Work" },
-  { href: "#studio", label: "Studio" },
-  { href: "#services", label: "Services" },
-  { href: "#products", label: "Products" },
-  { href: "#process", label: "Process" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#work", label: "Work" },
+  { href: "/#studio", label: "Studio" },
+  { href: "/services", label: "Services" },
+  { href: "/#products", label: "Products" },
+  { href: "/#process", label: "Process" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export const countries = [
@@ -71,6 +71,8 @@ export const studioData = {
 
 export interface ServiceItem {
   index: string;
+  /** URL slug of the service page at /services/[slug] */
+  slug: string;
   title: string;
   desc: string;
   tags: string[];
@@ -79,6 +81,7 @@ export interface ServiceItem {
 export const servicesData: ServiceItem[] = [
   {
     index: "01",
+    slug: "custom-software-development",
     title: "Custom Software",
     desc: "Purpose-built software that solves real business problems — from internal tools to complex business platforms.",
     tags: [
@@ -91,6 +94,7 @@ export const servicesData: ServiceItem[] = [
   },
   {
     index: "02",
+    slug: "ai-integration-automation",
     title: "AI Integration & Automation",
     desc: "Bring AI into everyday business workflows to reduce repetitive work, improve decisions, and help people get more done.",
     tags: [
@@ -102,6 +106,7 @@ export const servicesData: ServiceItem[] = [
   },
   {
     index: "03",
+    slug: "ai-native-systems",
     title: "AI-Native Systems",
     desc: "Build business systems designed to work with AI from the ground up — making company data, workflows, and operations easier for AI to understand and act on.",
     tags: [
@@ -113,6 +118,7 @@ export const servicesData: ServiceItem[] = [
   },
   {
     index: "04",
+    slug: "website-development",
     title: "Websites & Web Applications",
     desc: "Fast, modern digital experiences that communicate your value, connect with customers, and support business growth.",
     tags: [
@@ -124,6 +130,7 @@ export const servicesData: ServiceItem[] = [
   },
   {
     index: "05",
+    slug: "erp-crm-saas-development",
     title: "Digital Products & Platforms",
     desc: "Transform industry-specific needs into complete software products that help businesses manage their operations in one place.",
     tags: [
@@ -136,6 +143,7 @@ export const servicesData: ServiceItem[] = [
   },
   {
     index: "06",
+    slug: "ui-ux-design",
     title: "UI/UX & Product Design",
     desc: "Make complex systems feel simple, intuitive, and human — designing digital experiences around how people actually think and work.",
     tags: [
@@ -147,6 +155,7 @@ export const servicesData: ServiceItem[] = [
   },
   {
     index: "07",
+    slug: "ecommerce-development",
     title: "E-commerce Solutions",
     desc: "Create seamless online shopping experiences with connected storefronts, payments, inventory, and order management.",
     tags: [
@@ -158,6 +167,7 @@ export const servicesData: ServiceItem[] = [
   },
   {
     index: "08",
+    slug: "maintenance-support",
     title: "System Evolution & Support",
     desc: "Keep digital products secure, scalable, and useful through continuous improvement, integrations, and AI adoption.",
     tags: [
