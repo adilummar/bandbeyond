@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { productsData } from "@/lib/data";
 
 export default function Products() {
@@ -16,7 +17,13 @@ export default function Products() {
                   <use href="#b" />
                 </svg>
               </div>
-              <h3>{product.name}</h3>
+              <h3>
+                {product.href ? (
+                  <Link href={product.href}>{product.name}</Link>
+                ) : (
+                  product.name
+                )}
+              </h3>
               <p className="mut" style={{ marginTop: "12px" }}>
                 {product.desc}
               </p>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { company, navLinks, socialLinks } from "@/lib/data";
+import { landingPages } from "@/lib/landing";
 
 export default function Footer() {
   return (
@@ -24,6 +25,17 @@ export default function Footer() {
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4>Solutions</h4>
+            <ul>
+              {landingPages.map((page) => (
+                <li key={page.slug}>
+                  <Link href={`/${page.slug}`}>{page.linkLabel}</Link>
                 </li>
               ))}
             </ul>

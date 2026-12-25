@@ -12,7 +12,7 @@ export default function CaseStudies() {
           {caseStudiesData.map((item, idx) => (
             <Link
               key={idx}
-              href="#contact"
+              href={item.href ?? "/#contact"}
               className="card"
               style={{
                 background: item.bg,

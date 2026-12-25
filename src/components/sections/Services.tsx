@@ -23,7 +23,9 @@ export default function Services() {
             <div key={service.index} className="card">
               <span className="num">{service.index} ↗</span>
               <h3>
-                <Link href={`/services/${service.slug}`}>{service.title}</Link>
+                <Link href={service.href ?? `/services/${service.slug}`}>
+                  {service.title}
+                </Link>
               </h3>
               <p>{service.desc}</p>
               <div className="tags">

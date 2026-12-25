@@ -6,11 +6,11 @@
 export const company = {
   name: "B & Beyond",
   tagline: "Building Beyond Expectations",
-  eyebrow: "Web Solutions & Custom Software · Kozhikode",
+  eyebrow: "Building beyond expectations",
   description:
     "We’re a premium web solutions & custom software studio, engineering fast, scalable digital products for startups, businesses and institutions worldwide.",
-  location: "Kallayi, Kozhikode, Kerala, India",
-  email: "beyondtechnologies@gmail.com",
+  location: "Kattayattuparamba, Kallai, Kozhikode (Calicut), Kerala 673003",
+  email: "bnbeyondtechnologies@gmail.com",
   phones: ["+91 62386 77530"],
   whatsapp: "https://wa.me/916238677530",
   url: "https://bnbeyond.in",
@@ -70,6 +70,7 @@ export const studioData = {
 };
 
 export interface ServiceItem {
+  href?: string;
   index: string;
   /** URL slug of the service page at /services/[slug] */
   slug: string;
@@ -83,6 +84,7 @@ export const servicesData: ServiceItem[] = [
     index: "01",
     slug: "custom-software-development",
     title: "Custom Software",
+    href: "/software-company-in-calicut",
     desc: "Purpose-built software that solves real business problems — from internal tools to complex business platforms.",
     tags: [
       "Business Systems",
@@ -120,6 +122,7 @@ export const servicesData: ServiceItem[] = [
     index: "04",
     slug: "website-development",
     title: "Websites & Web Applications",
+    href: "/web-design-company-in-calicut",
     desc: "Fast, modern digital experiences that communicate your value, connect with customers, and support business growth.",
     tags: [
       "Business Websites",
@@ -180,6 +183,7 @@ export const servicesData: ServiceItem[] = [
 ];
 
 export interface ProductItem {
+  href?: string;
   index: string;
   category: string;
   name: string;
@@ -192,6 +196,7 @@ export const productsData: ProductItem[] = [
     index: "01",
     category: "Venue Operations",
     name: "Auditorium Management",
+    href: "/auditorium-management-software",
     desc: "Run bookings, availability, payments and customers from one calm, powerful dashboard.",
     tags: [
       "Booking Management",
@@ -335,6 +340,7 @@ export const whyChooseData: WhyItem[] = [
 ];
 
 export interface CaseStudyItem {
+  href?: string;
   category: string;
   title: string;
   result: string;
@@ -349,6 +355,7 @@ export const caseStudiesData: CaseStudyItem[] = [
   {
     category: "Custom Software",
     title: "Auditorium Booking Platform",
+    href: "/auditorium-management-software",
     result: "Bookings automated end-to-end",
     bg: "#17402a",
     badgeBg: "var(--mint)",
@@ -507,6 +514,4 @@ export const mascots = {
 export const socialLinks = [
   { label: "Instagram ↗", href: "https://www.instagram.com/bnbeyond.in/" },
   { label: "LinkedIn ↗", href: "https://www.linkedin.com/company/bnbeyond/" },
-  { label: "Behance ↗", href: "https://behance.net" },
-  { label: "X ↗", href: "https://x.com" },
 ];
