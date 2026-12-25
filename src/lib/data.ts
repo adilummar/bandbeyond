@@ -94,6 +94,7 @@ export const servicesData: ServiceItem[] = [
   {
     index: "02",
     title: "AI Integration & Automation",
+    href: "/ai-automation-company-in-kerala",
     desc: "Bring AI into everyday business workflows to reduce repetitive work, improve decisions, and help people get more done.",
     tags: [
       "AI Assistants",
