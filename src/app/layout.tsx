@@ -47,6 +47,8 @@ export const metadata: Metadata = {
     images: ["/og.png"],
   },
   robots: { index: true, follow: true },
+  // Keep this: removing it un-verifies the site in Google Search Console.
+  verification: { google: "FqqsJGcDTue6JHtDYO5EmQY4ubPMy26ZUh1dkL33Meo" },
   icons: {
     icon: "/favicon.ico",
   },
