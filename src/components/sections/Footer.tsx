@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="w">
         <div className="cols">
           <div>
-            <Link href="/#top" className="logo">
+            <Link href="/" className="logo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
 <img src="/logo.svg" alt="B & Beyond Technologies" className="logo-img logo-full" />
 {/* eslint-disable-next-line @next/next/no-img-element */}
