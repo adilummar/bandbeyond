@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { servicesData, mascots } from "@/lib/data";
 
 export default function Services() {
@@ -21,7 +22,13 @@ export default function Services() {
           {servicesData.map((service) => (
             <div key={service.index} className="card">
               <span className="num">{service.index} ↗</span>
-              <h3>{service.title}</h3>
+              <h3>
+                {service.href ? (
+                  <Link href={service.href}>{service.title}</Link>
+                ) : (
+                  service.title
+                )}
+              </h3>
               <p>{service.desc}</p>
               <div className="tags">
                 {service.tags.map((tag) => (

@@ -12,9 +12,9 @@ const geist = Geist({
 });
 
 const siteTitle =
-  "B & Beyond | Web Development & Custom Software Company in Kozhikode";
+  "Web Design & Software Company in Calicut (Kozhikode) | B & Beyond";
 const siteDescription =
-  "B & Beyond is a web solutions and custom software studio in Kozhikode, Kerala. We build fast websites, web apps, SaaS, CRM and ERP systems for startups and businesses in India and worldwide.";
+  "B & Beyond is a web design and custom software company in Calicut (Kozhikode), Kerala. We build fast websites, web apps, SaaS, CRM and ERP systems.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(company.url),
@@ -55,6 +55,7 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": `${company.url}/#organization`,
   name: "B & Beyond Technologies",
   alternateName: "B & Beyond",
   url: company.url,
@@ -65,9 +66,10 @@ const organizationJsonLd = {
   telephone: company.phones[0],
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Kallayi",
+    streetAddress: "Kattayattuparamba, Kallai",
     addressLocality: "Kozhikode",
     addressRegion: "Kerala",
+    postalCode: "673003",
     addressCountry: "IN",
   },
   areaServed: ["India", "United Arab Emirates", "United Kingdom", "United States"],

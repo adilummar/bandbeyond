@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { company, navLinks, socialLinks } from "@/lib/data";
+import { landingPages } from "@/lib/landing";
 
 export default function Footer() {
   return (
@@ -7,7 +8,7 @@ export default function Footer() {
       <div className="w">
         <div className="cols">
           <div>
-            <Link href="#top" className="logo">
+            <Link href="/#top" className="logo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
 <img src="/logo.svg" alt="B & Beyond Technologies" className="logo-img logo-full" />
 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -24,6 +25,17 @@ export default function Footer() {
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4>Solutions</h4>
+            <ul>
+              {landingPages.map((page) => (
+                <li key={page.slug}>
+                  <Link href={`/${page.slug}`}>{page.linkLabel}</Link>
                 </li>
               ))}
             </ul>
