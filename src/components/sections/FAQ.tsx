@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { faqsData, mascots } from "@/lib/data";
+import { faqsData, mascots, type FAQItem } from "@/lib/data";
 
-export default function FAQ() {
+export default function FAQ({ items = faqsData }: { items?: FAQItem[] }) {
   return (
     <section className="sage">
       <div className="w two">
@@ -22,7 +22,7 @@ export default function FAQ() {
         </div>
 
         <div id="faq">
-          {faqsData.map((faq, i) => (
+          {items.map((faq, i) => (
             <details key={i}>
               <summary>{faq.question}</summary>
               <p>{faq.answer}</p>

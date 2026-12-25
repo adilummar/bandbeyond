@@ -13,6 +13,18 @@ export default function Contact() {
     const comp = d.get("c")?.toString() || "";
     const proj = d.get("p")?.toString() || "";
 
+    // WhatsApp is the default; the email button is for visitors who prefer it.
+    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    if (submitter?.value !== "email") {
+      const text = `Project enquiry\nName: ${name}\nEmail: ${email}\nCompany: ${comp}\n\n${proj}`;
+      window.open(
+        `${company.whatsapp}?text=${encodeURIComponent(text)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+      return;
+    }
+
     const subject = encodeURIComponent("Project enquiry — " + name);
     const body = encodeURIComponent(
       `Name: ${name}\nEmail: ${email}\nCompany: ${comp}\n\n${proj}`
@@ -59,7 +71,15 @@ export default function Contact() {
             type="submit"
             style={{ justifyContent: "center" }}
           >
-            Send enquiry →
+            Send on WhatsApp →
+          </button>
+          <button
+            className="btn g"
+            type="submit"
+            value="email"
+            style={{ justifyContent: "center" }}
+          >
+            Send by email instead
           </button>
           <small className="mut">Replies within 24 hours.</small>
         </form>
