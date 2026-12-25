@@ -269,4 +269,91 @@ export const landingPages: LandingPageData[] = [
       },
     ],
   },
+  {
+    slug: "ai-automation-company-in-kerala",
+    linkLabel: "AI automation in Kerala",
+    metaTitle: "AI Automation Company in Kerala",
+    metaDescription:
+      "AI automation company in Kerala, based in Kozhikode. We build AI assistants, WhatsApp automation and workflow automation that connect to the tools you use.",
+    schemaType: "Service",
+    schemaName: "AI automation and integration",
+    eyebrow: "AI Automation · Kerala",
+    heading: "AI automation company in",
+    headingHighlight: "Kerala",
+    lead: "We help businesses in Kerala hand repeated work to software: answering common questions, sorting enquiries, entering data and preparing reports. Your team keeps control of the decisions that matter.",
+    cta: "Get an AI quote",
+    offersHeading: "Work we can automate for you.",
+    offers: [
+      {
+        title: "AI assistants",
+        desc: "An assistant that answers customer or staff questions using your own documents, prices and policies.",
+      },
+      {
+        title: "WhatsApp automation",
+        desc: "Reply to common enquiries, collect customer details and send reminders on WhatsApp, with a person taking over when needed.",
+      },
+      {
+        title: "Enquiry & lead handling",
+        desc: "Collect enquiries from your website and messages in one list, sort them and remind your team to follow up.",
+      },
+      {
+        title: "Document & data entry",
+        desc: "Read details from bills, forms and PDFs, and place them in your system for a person to check.",
+      },
+      {
+        title: "Reports & summaries",
+        desc: "Turn daily sales, bookings or project data into a short report, without someone building it by hand.",
+      },
+      {
+        title: "AI in your current software",
+        desc: "Add AI features to the ERP, CRM or web application you already run, or build a new system around them.",
+      },
+    ],
+    detailsHeading: "How we keep AI useful and safe.",
+    details: [
+      {
+        title: "Start with one task",
+        desc: "We pick one job that takes up real hours, automate it and check the result with you before adding more.",
+      },
+      {
+        title: "AI only where it helps",
+        desc: "Many jobs need a simple rule, not AI. Where plain automation is cheaper and more reliable, we’ll tell you.",
+      },
+      {
+        title: "People stay in charge",
+        desc: "AI can make mistakes. We add approval steps for payments, promises to customers and anything else you can’t afford to get wrong.",
+      },
+      {
+        title: "Your data, handled with care",
+        desc: "Before we build, we agree which data the AI can see, where it is processed and who in your team has access.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What is AI automation?",
+        answer:
+          "It is software that does repeated work by combining ordinary automation with AI. Automation moves information between your tools, and AI handles the parts that need reading or writing, such as understanding a message or summarising a document.",
+      },
+      {
+        question: "How much does AI automation cost in Kerala?",
+        answer:
+          "It depends on the task, the tools we connect and how much it is used. There is a cost to build it, and AI and WhatsApp services usually charge for usage too. We set out both in your quote.",
+      },
+      {
+        question: "Can you automate our WhatsApp replies?",
+        answer:
+          "Yes. We can set up automatic replies, enquiry forms and reminders through the official WhatsApp Business Platform, and pass the chat to your staff when a person is needed.",
+      },
+      {
+        question: "Will it work with the software we already use?",
+        answer:
+          "Usually, if your software has an API or a way to import and export data. We check this first and tell you what is possible before you commit.",
+      },
+      {
+        question: "Do you work with small businesses?",
+        answer:
+          "Yes. A small business can start with a single task, such as enquiry replies or reminders. Our office is in Kallai, Kozhikode, and we work with businesses across Kerala.",
+      },
+    ],
+  },
 ];
