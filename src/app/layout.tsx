@@ -3,6 +3,8 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
+import StyledJsxRegistry from "@/components/providers/StyledJsxRegistry";
+import RevealSections from "@/components/providers/RevealSections";
 import { company, socialLinks } from "@/lib/data";
 
 const geist = Geist({
@@ -88,14 +90,19 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+// Tapping a link, opening a #link, reloading or going back needs the full page height at once,
+// so those skip the staged first load (see RevealSections).
+const showAllScript = `(function(){var s=function(){document.documentElement.classList.add("all-shown")},n=performance.getEntriesByType("navigation")[0];if(location.hash||(n&&n.type!=="navigate"))s();else document.addEventListener("click",s,{capture:true,once:true})})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${geist.variable} wave`}>
+        <script dangerouslySetInnerHTML={{ __html: showAllScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
@@ -111,9 +118,12 @@ export default function RootLayout({
             </symbol>
           </defs>
         </svg>
-        <Navbar />
-        {children}
-        <Footer />
+        <StyledJsxRegistry>
+          <Navbar />
+          {children}
+          <Footer />
+          <RevealSections />
+        </StyledJsxRegistry>
       </body>
     </html>
   );
