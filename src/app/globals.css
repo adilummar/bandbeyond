@@ -56,6 +56,12 @@ section {
   padding: 96px 0;
 }
 
+/* First load only: skip off-screen sections until RevealSections shows them. */
+html:not(.all-shown) :is(main > section, footer):not(.shown) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 .light {
   background: var(--mint);
   color: var(--forest);
