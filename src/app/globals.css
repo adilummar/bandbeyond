@@ -1153,3 +1153,59 @@ section > .w,
 .wa-float:hover {
   transform: scale(1.08);
 }
+
+/* Sits beside the WhatsApp button, clear of the hero buttons on the left */
+.consent {
+  position: fixed;
+  right: 88px;
+  bottom: 20px;
+  z-index: 60;
+  width: min(420px, calc(100vw - 108px));
+  padding: 16px 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mint);
+  background: var(--forest);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.consent div {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.consent .btn {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .consent {
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .consent div {
+    margin-top: 10px;
+  }
+
+  .consent .btn {
+    padding: 8px;
+    font-size: 13px;
+  }
+}
+
+.link-btn {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}

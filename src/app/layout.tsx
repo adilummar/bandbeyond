@@ -5,6 +5,7 @@ import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import StyledJsxRegistry from "@/components/providers/StyledJsxRegistry";
 import RevealSections from "@/components/providers/RevealSections";
+import Analytics from "@/components/ui/Analytics";
 import { company, socialLinks } from "@/lib/data";
 
 const geist = Geist({
@@ -115,6 +116,7 @@ export default function RootLayout({
           {children}
           <Footer />
           <RevealSections />
+          <Analytics />
         </StyledJsxRegistry>
       </body>
     </html>
