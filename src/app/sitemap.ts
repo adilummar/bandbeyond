@@ -1,34 +1,27 @@
 import type { MetadataRoute } from "next";
-import { company } from "@/lib/data";
-import { servicePages } from "@/lib/services";
+import { company, homeUpdated, privacyUpdated } from "@/lib/data";
 import { landingPages } from "@/lib/landing";
+import { servicePages, servicesUpdated } from "@/lib/services";
+import { workItems } from "@/lib/work";
 
+// lastModified must be the real date the page content changed, never the build date:
+// Google only trusts it when it is accurate. It ignores changeFrequency and priority.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
   return [
-    {
-      url: company.url,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${company.url}/services`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    ...servicePages.map((service) => ({
-      url: `${company.url}/services/${service.slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
+    { url: company.url, lastModified: homeUpdated },
+    { url: `${company.url}/services`, lastModified: servicesUpdated },
+    ...servicePages.map(({ slug }) => ({
+      url: `${company.url}/services/${slug}`,
+      lastModified: servicesUpdated,
     })),
-    ...landingPages.map(({ slug }) => ({
+    ...landingPages.map(({ slug, updated }) => ({
       url: `${company.url}/${slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
+      lastModified: updated,
     })),
+    ...workItems.map(({ slug, updated }) => ({
+      url: `${company.url}/work/${slug}`,
+      lastModified: updated,
+    })),
+    { url: `${company.url}/privacy-policy`, lastModified: privacyUpdated },
   ];
 }

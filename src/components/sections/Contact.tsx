@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { company, mascots } from "@/lib/data";
+import { trackEvent } from "@/lib/analytics";
 
 export default function Contact() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -15,7 +16,10 @@ export default function Contact() {
 
     // WhatsApp is the default; the email button is for visitors who prefer it.
     const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
-    if (submitter?.value !== "email") {
+    const byEmail = submitter?.value === "email";
+    trackEvent("generate_lead", { method: byEmail ? "email" : "whatsapp" });
+
+    if (!byEmail) {
       const text = `Project enquiry\nName: ${name}\nEmail: ${email}\nCompany: ${comp}\n\n${proj}`;
       window.open(
         `${company.whatsapp}?text=${encodeURIComponent(text)}`,

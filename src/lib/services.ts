@@ -29,6 +29,9 @@ export interface ServicePage {
   related: string[];
 }
 
+/** Date the service page content last changed, for the sitemap. */
+export const servicesUpdated = "2026-12-13";
+
 export const servicePages: ServicePage[] = [
   {
     slug: "website-development",

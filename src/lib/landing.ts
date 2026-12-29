@@ -5,6 +5,8 @@ import type { FAQItem } from "@/lib/data";
 
 export interface LandingPageData {
   slug: string;
+  /** Date the page content last changed (YYYY-MM-DD). Used in the sitemap. */
+  updated: string;
   linkLabel: string;
   metaTitle: string;
   metaDescription: string;
@@ -19,12 +21,22 @@ export interface LandingPageData {
   offers: { title: string; desc: string }[];
   detailsHeading: string;
   details: { title: string; desc: string }[];
+  /** Optional demo walkthrough. Also turns the main buttons into WhatsApp demo requests. */
+  demo?: {
+    heading: string;
+    lead: string;
+    steps: { title: string; desc: string }[];
+    note: string;
+    /** Message already filled in when WhatsApp opens. */
+    message: string;
+  };
   faqs: FAQItem[];
 }
 
 export const landingPages: LandingPageData[] = [
   {
     slug: "web-design-company-in-calicut",
+    updated: "2026-12-25",
     linkLabel: "Web design in Calicut",
     metaTitle: "Web Design Company in Calicut (Kozhikode)",
     metaDescription:
@@ -107,6 +119,7 @@ export const landingPages: LandingPageData[] = [
   },
   {
     slug: "software-company-in-calicut",
+    updated: "2026-12-25",
     linkLabel: "Software company in Calicut",
     metaTitle: "Software Company in Calicut | Custom Software, ERP & CRM",
     metaDescription:
@@ -189,6 +202,7 @@ export const landingPages: LandingPageData[] = [
   },
   {
     slug: "auditorium-management-software",
+    updated: "2026-12-29",
     linkLabel: "Auditorium software",
     metaTitle: "Auditorium Management & Booking Software in Kerala",
     metaDescription:
@@ -199,7 +213,7 @@ export const landingPages: LandingPageData[] = [
     heading: "Auditorium management",
     headingHighlight: "software",
     lead: "Run your auditorium, marriage hall or convention centre from one dashboard. See which dates are free, record bookings, track payments and keep every customer’s details together.",
-    cta: "Ask for a demo",
+    cta: "Book a demo on WhatsApp",
     offersHeading: "Everything about a booking, in one place.",
     offers: [
       {
@@ -246,6 +260,31 @@ export const landingPages: LandingPageData[] = [
         desc: "The team that builds the software is based in Kallai, Kozhikode, and supports it after you go live.",
       },
     ],
+    demo: {
+      heading: "See one booking from start to finish.",
+      lead: "In the demo we follow a single booking the way your office would handle it, so you can judge whether the software suits your venue.",
+      steps: [
+        {
+          title: "Check the date",
+          desc: "A customer calls about a wedding. Look up the day and see whether the hall is free.",
+        },
+        {
+          title: "Record the booking",
+          desc: "Enter the event and the customer’s details, so the date is taken and everyone can see it.",
+        },
+        {
+          title: "Add the advance",
+          desc: "Record what the customer has paid and see the balance that is still due.",
+        },
+        {
+          title: "Open the reports",
+          desc: "Finish with the bookings and income view an owner would check.",
+        },
+      ],
+      note: "Tell us your venue’s name, its location and how you take bookings today. We’ll use that to focus the demo on your work.",
+      message:
+        "Hi B & Beyond, I'd like a demo of your auditorium management software.\n\nVenue name:\nLocation:\nNumber of halls:\nHow we take bookings now:",
+    },
     faqs: [
       {
         question: "Who is this auditorium software for?",
@@ -260,12 +299,110 @@ export const landingPages: LandingPageData[] = [
       {
         question: "How much does auditorium management software cost?",
         answer:
-          "The price depends on your venue and any custom features. Send us your requirements and we’ll reply with a quote.",
+          "The price depends on your venue and any custom features. Tell us how many halls you have, how you take bookings and what you need changed, and we’ll reply with a quote.",
+      },
+      {
+        question: "Is this the same as hall booking software?",
+        answer:
+          "It covers hall booking and the work around it. Along with dates and availability, it keeps payments, customer details and reports in the same place.",
+      },
+      {
+        question: "We already have bookings in a diary. Can we still switch?",
+        answer:
+          "Yes. Tell us how your upcoming bookings are kept, such as a diary or a spreadsheet, and we’ll agree with you how to bring them across before you start.",
       },
       {
         question: "Can we see it before deciding?",
         answer:
           "Yes. Message us on WhatsApp or send an enquiry to arrange a demo. We reply within 24 hours.",
+      },
+    ],
+  },
+  {
+    slug: "ai-automation-company-in-kerala",
+    updated: "2026-12-25",
+    linkLabel: "AI automation in Kerala",
+    metaTitle: "AI Automation Company in Kerala",
+    metaDescription:
+      "AI automation company in Kerala, based in Kozhikode. We build AI assistants, WhatsApp automation and workflow automation that connect to the tools you use.",
+    schemaType: "Service",
+    schemaName: "AI automation and integration",
+    eyebrow: "AI Automation · Kerala",
+    heading: "AI automation company in",
+    headingHighlight: "Kerala",
+    lead: "We help businesses in Kerala hand repeated work to software: answering common questions, sorting enquiries, entering data and preparing reports. Your team keeps control of the decisions that matter.",
+    cta: "Get an AI quote",
+    offersHeading: "Work we can automate for you.",
+    offers: [
+      {
+        title: "AI assistants",
+        desc: "An assistant that answers customer or staff questions using your own documents, prices and policies.",
+      },
+      {
+        title: "WhatsApp automation",
+        desc: "Reply to common enquiries, collect customer details and send reminders on WhatsApp, with a person taking over when needed.",
+      },
+      {
+        title: "Enquiry & lead handling",
+        desc: "Collect enquiries from your website and messages in one list, sort them and remind your team to follow up.",
+      },
+      {
+        title: "Document & data entry",
+        desc: "Read details from bills, forms and PDFs, and place them in your system for a person to check.",
+      },
+      {
+        title: "Reports & summaries",
+        desc: "Turn daily sales, bookings or project data into a short report, without someone building it by hand.",
+      },
+      {
+        title: "AI in your current software",
+        desc: "Add AI features to the ERP, CRM or web application you already run, or build a new system around them.",
+      },
+    ],
+    detailsHeading: "How we keep AI useful and safe.",
+    details: [
+      {
+        title: "Start with one task",
+        desc: "We pick one job that takes up real hours, automate it and check the result with you before adding more.",
+      },
+      {
+        title: "AI only where it helps",
+        desc: "Many jobs need a simple rule, not AI. Where plain automation is cheaper and more reliable, we’ll tell you.",
+      },
+      {
+        title: "People stay in charge",
+        desc: "AI can make mistakes. We add approval steps for payments, promises to customers and anything else you can’t afford to get wrong.",
+      },
+      {
+        title: "Your data, handled with care",
+        desc: "Before we build, we agree which data the AI can see, where it is processed and who in your team has access.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What is AI automation?",
+        answer:
+          "It is software that does repeated work by combining ordinary automation with AI. Automation moves information between your tools, and AI handles the parts that need reading or writing, such as understanding a message or summarising a document.",
+      },
+      {
+        question: "How much does AI automation cost in Kerala?",
+        answer:
+          "It depends on the task, the tools we connect and how much it is used. There is a cost to build it, and AI and WhatsApp services usually charge for usage too. We set out both in your quote.",
+      },
+      {
+        question: "Can you automate our WhatsApp replies?",
+        answer:
+          "Yes. We can set up automatic replies, enquiry forms and reminders through the official WhatsApp Business Platform, and pass the chat to your staff when a person is needed.",
+      },
+      {
+        question: "Will it work with the software we already use?",
+        answer:
+          "Usually, if your software has an API or a way to import and export data. We check this first and tell you what is possible before you commit.",
+      },
+      {
+        question: "Do you work with small businesses?",
+        answer:
+          "Yes. A small business can start with a single task, such as enquiry replies or reminders. Our office is in Kallai, Kozhikode, and we work with businesses across Kerala.",
       },
     ],
   },

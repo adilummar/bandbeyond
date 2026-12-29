@@ -25,7 +25,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: page.metaTitle,
     description: page.metaDescription,
-    keywords: null,
     alternates: { canonical: `/${slug}` },
     openGraph: {
       type: "website",
@@ -51,6 +50,8 @@ export default async function LandingPage({ params }: Props) {
   if (!page) notFound();
 
   const url = `${company.url}/${slug}`;
+  const demoHref =
+    page.demo && `${company.whatsapp}?text=${encodeURIComponent(page.demo.message)}`;
   const provider = { "@id": `${company.url}/#organization` };
   const subject =
     page.schemaType === "Service"
@@ -109,12 +110,25 @@ export default async function LandingPage({ params }: Props) {
           </h1>
           <p className="lead mut">{page.lead}</p>
           <div className="cta">
-            <Link className="btn p" href="#contact">
-              {page.cta} →
-            </Link>
-            <Link className="btn g" href="/#work">
-              View our work
-            </Link>
+            {demoHref ? (
+              <>
+                <a className="btn p" href={demoHref} target="_blank" rel="noopener noreferrer">
+                  {page.cta} →
+                </a>
+                <Link className="btn g" href="#demo">
+                  What you’ll see
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link className="btn p" href="#contact">
+                  {page.cta} →
+                </Link>
+                <Link className="btn g" href="/#work">
+                  View our work
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -132,6 +146,30 @@ export default async function LandingPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {page.demo && (
+        <section id="demo" className="sage">
+          <div className="w">
+            <h2>{page.demo.heading}</h2>
+            <p className="demo-text">{page.demo.lead}</p>
+            <ol className="demo-steps">
+              {page.demo.steps.map((step, i) => (
+                <li key={step.title} className="card">
+                  <span className="num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3>{step.title}</h3>
+                  <p>{step.desc}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="demo-text">{page.demo.note}</p>
+            <a className="btn demo-btn" href={demoHref} target="_blank" rel="noopener noreferrer">
+              {page.cta} →
+            </a>
+          </div>
+        </section>
+      )}
 
       <section>
         <div className="w">

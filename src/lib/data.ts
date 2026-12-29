@@ -16,6 +16,12 @@ export const company = {
   url: "https://bnbeyond.in",
 };
 
+/** Date the home page content last changed (YYYY-MM-DD). Used in the sitemap. */
+export const homeUpdated = "2026-12-29";
+
+/** Date the privacy policy last changed (YYYY-MM-DD). Shown on the page and used in the sitemap. */
+export const privacyUpdated = "2026-12-29";
+
 export const navLinks = [
   { href: "/#work", label: "Work" },
   { href: "/#studio", label: "Studio" },
@@ -98,6 +104,7 @@ export const servicesData: ServiceItem[] = [
     index: "02",
     slug: "ai-integration-automation",
     title: "AI Integration & Automation",
+    href: "/ai-automation-company-in-kerala",
     desc: "Bring AI into everyday business workflows to reduce repetitive work, improve decisions, and help people get more done.",
     tags: [
       "AI Assistants",
@@ -336,82 +343,6 @@ export const whyChooseData: WhyItem[] = [
     index: "06",
     title: "Here for the long run",
     desc: "We don’t disappear at launch. Maintenance and support keep you moving forward.",
-  },
-];
-
-export interface CaseStudyItem {
-  href?: string;
-  category: string;
-  title: string;
-  result: string;
-  bg?: string;
-  badgeBg?: string;
-  badgeColor?: string;
-  textColor?: string;
-  minHeight: number;
-}
-
-export const caseStudiesData: CaseStudyItem[] = [
-  {
-    category: "Custom Software",
-    title: "Auditorium Booking Platform",
-    href: "/auditorium-management-software",
-    result: "Bookings automated end-to-end",
-    bg: "#17402a",
-    badgeBg: "var(--mint)",
-    badgeColor: "var(--forest)",
-    textColor: "var(--mint)",
-    minHeight: 340,
-  },
-  {
-    category: "Web Application",
-    title: "Architecture Practice Suite",
-    result: "Projects & billing in one place",
-    bg: "var(--mint)",
-    badgeBg: "var(--forest)",
-    badgeColor: "var(--mint)",
-    textColor: "var(--forest)",
-    minHeight: 250,
-  },
-  {
-    category: "Education Platform",
-    title: "Madrasa Management System",
-    result: "Parents connected via mobile app",
-    bg: "var(--lime)",
-    badgeBg: "var(--forest)",
-    badgeColor: "var(--mint)",
-    textColor: "var(--forest)",
-    minHeight: 380,
-  },
-  {
-    category: "Business Website",
-    title: "Premium Corporate Website",
-    result: "3× faster, SEO-ready launch",
-    bg: "var(--sage)",
-    badgeBg: "var(--forest)",
-    badgeColor: "var(--mint)",
-    textColor: "var(--forest)",
-    minHeight: 400,
-  },
-  {
-    category: "E-commerce",
-    title: "Fashion E-commerce Store",
-    result: "Conversion-first storefront",
-    bg: "#17402a",
-    badgeBg: "var(--lime)",
-    badgeColor: "var(--forest)",
-    textColor: "var(--mint)",
-    minHeight: 270,
-  },
-  {
-    category: "Education Platform",
-    title: "Hifz College Portal",
-    result: "Attendance & results digitized",
-    bg: "var(--mint)",
-    badgeBg: "var(--forest)",
-    badgeColor: "var(--mint)",
-    textColor: "var(--forest)",
-    minHeight: 300,
   },
 ];
 

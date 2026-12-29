@@ -9,8 +9,8 @@ export default function Hero() {
         <div className="eyebrow">{company.eyebrow}</div>
 
         <h1 className="h1-sm">
-          Web design &amp; software company in{" "}
-          <span className="hl">Calicut</span>
+          Websites, software &amp; AI, built in{" "}
+          <span className="hl">Kozhikode</span>
         </h1>
 
         <p className="lead mut">

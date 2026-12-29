@@ -3,6 +3,9 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
+import StyledJsxRegistry from "@/components/providers/StyledJsxRegistry";
+import RevealSections from "@/components/providers/RevealSections";
+import Analytics from "@/components/ui/Analytics";
 import { company, socialLinks } from "@/lib/data";
 
 const geist = Geist({
@@ -11,25 +14,17 @@ const geist = Geist({
   display: "swap",
 });
 
-const siteTitle =
-  "Web Design & Software Company in Calicut (Kozhikode) | B & Beyond";
+// The home page targets the brand. "Web design company" and "software company in Calicut"
+// belong to their own pages in lib/landing.ts, so keep those phrases out of here.
+const siteTitle = "B & Beyond | Websites, Software & AI Studio in Kozhikode";
 const siteDescription =
-  "B & Beyond is a web design and custom software company in Calicut (Kozhikode), Kerala. We build fast websites, web apps, SaaS, CRM and ERP systems.";
+  "B & Beyond is a digital studio in Kozhikode (Calicut), Kerala. We build websites, custom software and AI automation for startups, businesses and institutions.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(company.url),
   title: { default: siteTitle, template: "%s | B & Beyond" },
   description: siteDescription,
   applicationName: "B & Beyond",
-  keywords: [
-    "web development company Kozhikode",
-    "custom software development Kerala",
-    "website design Calicut",
-    "SaaS development India",
-    "CRM development",
-    "ERP development",
-    "B & Beyond Technologies",
-  ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -47,6 +42,8 @@ export const metadata: Metadata = {
     images: ["/og.png"],
   },
   robots: { index: true, follow: true },
+  // Keep this: removing it un-verifies the site in Google Search Console.
+  verification: { google: "FqqsJGcDTue6JHtDYO5EmQY4ubPMy26ZUh1dkL33Meo" },
   icons: {
     icon: "/favicon.ico",
   },
@@ -86,14 +83,19 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+// Tapping a link, opening a #link, reloading or going back needs the full page height at once,
+// so those skip the staged first load (see RevealSections).
+const showAllScript = `(function(){var s=function(){document.documentElement.classList.add("all-shown")},n=performance.getEntriesByType("navigation")[0];if(location.hash||(n&&n.type!=="navigate"))s();else document.addEventListener("click",s,{capture:true,once:true})})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${geist.variable} wave`}>
+        <script dangerouslySetInnerHTML={{ __html: showAllScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
@@ -109,9 +111,13 @@ export default function RootLayout({
             </symbol>
           </defs>
         </svg>
-        <Navbar />
-        {children}
-        <Footer />
+        <StyledJsxRegistry>
+          <Navbar />
+          {children}
+          <Footer />
+          <RevealSections />
+          <Analytics />
+        </StyledJsxRegistry>
       </body>
     </html>
   );
