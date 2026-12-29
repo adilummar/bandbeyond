@@ -1058,7 +1058,7 @@ section > .w,
     flex-direction: row;
     align-items: center;
     gap: 12px;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
   }
   .cta .btn.p {
     padding: 12px 20px;
@@ -1240,4 +1240,36 @@ section > .w,
   color: var(--lime);
   text-decoration: underline;
   overflow-wrap: anywhere;
+}
+
+/* Demo walkthrough on product pages */
+.demo-text {
+  max-width: 60ch;
+  margin-top: 24px;
+}
+
+.demo-steps {
+  list-style: none;
+  padding: 0;
+  margin: 48px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.demo-steps p {
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.demo-btn {
+  margin-top: 24px;
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--lime);
+}
+
+.demo-btn:hover {
+  background: transparent;
+  color: var(--forest);
 }

@@ -21,6 +21,15 @@ export interface LandingPageData {
   offers: { title: string; desc: string }[];
   detailsHeading: string;
   details: { title: string; desc: string }[];
+  /** Optional demo walkthrough. Also turns the main buttons into WhatsApp demo requests. */
+  demo?: {
+    heading: string;
+    lead: string;
+    steps: { title: string; desc: string }[];
+    note: string;
+    /** Message already filled in when WhatsApp opens. */
+    message: string;
+  };
   faqs: FAQItem[];
 }
 
@@ -193,7 +202,7 @@ export const landingPages: LandingPageData[] = [
   },
   {
     slug: "auditorium-management-software",
-    updated: "2026-12-25",
+    updated: "2026-12-29",
     linkLabel: "Auditorium software",
     metaTitle: "Auditorium Management & Booking Software in Kerala",
     metaDescription:
@@ -204,7 +213,7 @@ export const landingPages: LandingPageData[] = [
     heading: "Auditorium management",
     headingHighlight: "software",
     lead: "Run your auditorium, marriage hall or convention centre from one dashboard. See which dates are free, record bookings, track payments and keep every customer’s details together.",
-    cta: "Ask for a demo",
+    cta: "Book a demo on WhatsApp",
     offersHeading: "Everything about a booking, in one place.",
     offers: [
       {
@@ -251,6 +260,31 @@ export const landingPages: LandingPageData[] = [
         desc: "The team that builds the software is based in Kallai, Kozhikode, and supports it after you go live.",
       },
     ],
+    demo: {
+      heading: "See one booking from start to finish.",
+      lead: "In the demo we follow a single booking the way your office would handle it, so you can judge whether the software suits your venue.",
+      steps: [
+        {
+          title: "Check the date",
+          desc: "A customer calls about a wedding. Look up the day and see whether the hall is free.",
+        },
+        {
+          title: "Record the booking",
+          desc: "Enter the event and the customer’s details, so the date is taken and everyone can see it.",
+        },
+        {
+          title: "Add the advance",
+          desc: "Record what the customer has paid and see the balance that is still due.",
+        },
+        {
+          title: "Open the reports",
+          desc: "Finish with the bookings and income view an owner would check.",
+        },
+      ],
+      note: "Tell us your venue’s name, its location and how you take bookings today. We’ll use that to focus the demo on your work.",
+      message:
+        "Hi B & Beyond, I'd like a demo of your auditorium management software.\n\nVenue name:\nLocation:\nNumber of halls:\nHow we take bookings now:",
+    },
     faqs: [
       {
         question: "Who is this auditorium software for?",
@@ -265,7 +299,17 @@ export const landingPages: LandingPageData[] = [
       {
         question: "How much does auditorium management software cost?",
         answer:
-          "The price depends on your venue and any custom features. Send us your requirements and we’ll reply with a quote.",
+          "The price depends on your venue and any custom features. Tell us how many halls you have, how you take bookings and what you need changed, and we’ll reply with a quote.",
+      },
+      {
+        question: "Is this the same as hall booking software?",
+        answer:
+          "It covers hall booking and the work around it. Along with dates and availability, it keeps payments, customer details and reports in the same place.",
+      },
+      {
+        question: "We already have bookings in a diary. Can we still switch?",
+        answer:
+          "Yes. Tell us how your upcoming bookings are kept, such as a diary or a spreadsheet, and we’ll agree with you how to bring them across before you start.",
       },
       {
         question: "Can we see it before deciding?",
