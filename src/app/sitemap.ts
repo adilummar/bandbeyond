@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { company, homeUpdated } from "@/lib/data";
+import { company, homeUpdated, privacyUpdated } from "@/lib/data";
 import { landingPages } from "@/lib/landing";
 import { workItems } from "@/lib/work";
 
@@ -16,5 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${company.url}/work/${slug}`,
       lastModified: updated,
     })),
+    { url: `${company.url}/privacy-policy`, lastModified: privacyUpdated },
   ];
 }

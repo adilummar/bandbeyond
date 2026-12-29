@@ -80,7 +80,9 @@ export default function Footer() {
         </div>
 
         <p className="mut" style={{ marginTop: "40px", fontSize: "13px" }}>
-          © 2026 {company.name}. All rights reserved. <CookieSettings />
+          © 2026 {company.name}. All rights reserved.{" "}
+          <Link className="link-btn" href="/privacy-policy">Privacy policy</Link>{" · "}
+          <CookieSettings />
         </p>
       </div>
     </footer>

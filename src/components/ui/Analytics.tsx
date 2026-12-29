@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import Link from "next/link";
 import {
   getConsent,
   isLiveHost,
@@ -38,7 +39,8 @@ export default function Analytics() {
   return (
     <section className="consent" aria-label="Cookie choice">
       <p>
-        Can we use Google Analytics cookies to see how visitors use this site?
+        Allow Google Analytics cookies?{" "}
+        <Link className="link-btn" href="/privacy-policy">Privacy policy</Link>
       </p>
       <div>
         <button type="button" className="btn g" onClick={() => setConsent("denied")}>

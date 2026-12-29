@@ -1209,3 +1209,35 @@ section > .w,
   border: 0;
   cursor: pointer;
 }
+
+/* Long-form text pages, such as the privacy policy */
+.prose > * {
+  max-width: 68ch;
+}
+
+.prose h2 {
+  margin: 48px 0 12px;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.prose p,
+.prose ul {
+  margin: 14px 0 0;
+  line-height: 1.65;
+}
+
+.prose ul {
+  padding-left: 20px;
+}
+
+.prose li {
+  margin-top: 8px;
+}
+
+.prose a,
+.prose .link-btn {
+  color: var(--lime);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}

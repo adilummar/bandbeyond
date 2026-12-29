@@ -19,6 +19,9 @@ export const company = {
 /** Date the home page content last changed (YYYY-MM-DD). Used in the sitemap. */
 export const homeUpdated = "2026-12-29";
 
+/** Date the privacy policy last changed (YYYY-MM-DD). Shown on the page and used in the sitemap. */
+export const privacyUpdated = "2026-12-29";
+
 export const navLinks = [
   { href: "/#work", label: "Work" },
   { href: "/#studio", label: "Studio" },
