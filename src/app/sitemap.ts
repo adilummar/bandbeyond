@@ -1,27 +1,20 @@
 import type { MetadataRoute } from "next";
-import { company } from "@/lib/data";
+import { company, homeUpdated } from "@/lib/data";
 import { landingPages } from "@/lib/landing";
 import { workItems } from "@/lib/work";
 
+// lastModified must be the real date the page content changed, never the build date:
+// Google only trusts it when it is accurate. It ignores changeFrequency and priority.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: company.url,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    ...landingPages.map(({ slug }) => ({
+    { url: company.url, lastModified: homeUpdated },
+    ...landingPages.map(({ slug, updated }) => ({
       url: `${company.url}/${slug}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
+      lastModified: updated,
     })),
-    ...workItems.map(({ slug }) => ({
+    ...workItems.map(({ slug, updated }) => ({
       url: `${company.url}/work/${slug}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
+      lastModified: updated,
     })),
   ];
 }

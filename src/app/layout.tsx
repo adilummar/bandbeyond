@@ -13,25 +13,17 @@ const geist = Geist({
   display: "swap",
 });
 
-const siteTitle =
-  "Web Design & Software Company in Calicut (Kozhikode) | B & Beyond";
+// The home page targets the brand. "Web design company" and "software company in Calicut"
+// belong to their own pages in lib/landing.ts, so keep those phrases out of here.
+const siteTitle = "B & Beyond | Websites, Software & AI Studio in Kozhikode";
 const siteDescription =
-  "B & Beyond is a web design and custom software company in Calicut (Kozhikode), Kerala. We build fast websites, web apps, SaaS, CRM and ERP systems.";
+  "B & Beyond is a digital studio in Kozhikode (Calicut), Kerala. We build websites, custom software and AI automation for startups, businesses and institutions.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(company.url),
   title: { default: siteTitle, template: "%s | B & Beyond" },
   description: siteDescription,
   applicationName: "B & Beyond",
-  keywords: [
-    "web development company Kozhikode",
-    "custom software development Kerala",
-    "website design Calicut",
-    "SaaS development India",
-    "CRM development",
-    "ERP development",
-    "B & Beyond Technologies",
-  ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
