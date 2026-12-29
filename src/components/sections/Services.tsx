@@ -23,11 +23,9 @@ export default function Services() {
             <div key={service.index} className="card">
               <span className="num">{service.index} ↗</span>
               <h3>
-                {service.href ? (
-                  <Link href={service.href}>{service.title}</Link>
-                ) : (
-                  service.title
-                )}
+                <Link href={service.href ?? `/services/${service.slug}`}>
+                  {service.title}
+                </Link>
               </h3>
               <p>{service.desc}</p>
               <div className="tags">
@@ -38,6 +36,12 @@ export default function Services() {
             </div>
           ))}
         </div>
+
+        <p className="svc-all">
+          <Link href="/services" className="btn g">
+            See all services →
+          </Link>
+        </p>
       </div>
     </section>
   );

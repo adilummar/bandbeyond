@@ -48,7 +48,7 @@ export default function Navbar() {
         }`}
       >
         <div className="w nav">
-          <Link href="/#top" className="logo">
+          <Link href="/" className="logo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
 <img src="/logo.svg" alt="B & Beyond Technologies" className="logo-img logo-full" />
 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -109,7 +109,7 @@ export default function Navbar() {
           {/* Drawer Top Header */}
           <div className="drawer-header">
             <Link
-              href="/#top"
+              href="/"
               className="logo"
               onClick={() => setMobileOpen(false)}
             >
