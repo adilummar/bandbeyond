@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { company, navLinks, socialLinks } from "@/lib/data";
 import { landingPages } from "@/lib/landing";
+import CookieSettings from "@/components/ui/CookieSettings";
 
 export default function Footer() {
   return (
@@ -79,7 +80,9 @@ export default function Footer() {
         </div>
 
         <p className="mut" style={{ marginTop: "40px", fontSize: "13px" }}>
-          © 2026 {company.name}. All rights reserved.
+          © 2026 {company.name}. All rights reserved.{" "}
+          <Link className="link-btn" href="/privacy-policy">Privacy policy</Link>{" · "}
+          <CookieSettings />
         </p>
       </div>
     </footer>
