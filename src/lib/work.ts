@@ -12,6 +12,8 @@ export interface WorkImage {
 
 export interface WorkItem {
   slug: string;
+  /** Date the page content last changed (YYYY-MM-DD). Used in the sitemap. */
+  updated: string;
   client: string;
   category: string;
   place: string;
@@ -35,6 +37,7 @@ export interface WorkItem {
 export const workItems: WorkItem[] = [
   {
     slug: "zain-foods",
+    updated: "2026-12-26",
     client: "Zain Foods",
     category: "Food brand",
     place: "Iritty, Kannur",
@@ -86,6 +89,7 @@ export const workItems: WorkItem[] = [
   },
   {
     slug: "zoro-perfumes",
+    updated: "2026-12-26",
     client: "Zoro Perfumes",
     category: "Perfume manufacturer",
     place: "Kerala",
@@ -137,6 +141,7 @@ export const workItems: WorkItem[] = [
   },
   {
     slug: "clemmer-gymnastics",
+    updated: "2026-12-26",
     client: "Clemmer Gymnastics Academy",
     category: "Sports academy",
     place: "Kozhikode & Tanur",

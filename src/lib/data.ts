@@ -16,6 +16,9 @@ export const company = {
   url: "https://bnbeyond.in",
 };
 
+/** Date the home page content last changed (YYYY-MM-DD). Used in the sitemap. */
+export const homeUpdated = "2026-12-29";
+
 export const navLinks = [
   { href: "/#work", label: "Work" },
   { href: "/#studio", label: "Studio" },

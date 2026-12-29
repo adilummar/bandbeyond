@@ -5,6 +5,8 @@ import type { FAQItem } from "@/lib/data";
 
 export interface LandingPageData {
   slug: string;
+  /** Date the page content last changed (YYYY-MM-DD). Used in the sitemap. */
+  updated: string;
   linkLabel: string;
   metaTitle: string;
   metaDescription: string;
@@ -25,6 +27,7 @@ export interface LandingPageData {
 export const landingPages: LandingPageData[] = [
   {
     slug: "web-design-company-in-calicut",
+    updated: "2026-12-25",
     linkLabel: "Web design in Calicut",
     metaTitle: "Web Design Company in Calicut (Kozhikode)",
     metaDescription:
@@ -107,6 +110,7 @@ export const landingPages: LandingPageData[] = [
   },
   {
     slug: "software-company-in-calicut",
+    updated: "2026-12-25",
     linkLabel: "Software company in Calicut",
     metaTitle: "Software Company in Calicut | Custom Software, ERP & CRM",
     metaDescription:
@@ -189,6 +193,7 @@ export const landingPages: LandingPageData[] = [
   },
   {
     slug: "auditorium-management-software",
+    updated: "2026-12-25",
     linkLabel: "Auditorium software",
     metaTitle: "Auditorium Management & Booking Software in Kerala",
     metaDescription:
@@ -271,6 +276,7 @@ export const landingPages: LandingPageData[] = [
   },
   {
     slug: "ai-automation-company-in-kerala",
+    updated: "2026-12-25",
     linkLabel: "AI automation in Kerala",
     metaTitle: "AI Automation Company in Kerala",
     metaDescription:
